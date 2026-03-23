@@ -333,108 +333,6 @@
             <h2>Anggota Kelompok</h2>
             <div class="member-grid">
                 <div class="member-card"><span class="member-name">M. Awaluddin Kamil</span><span class="member-nim">240103110166</span></div>
-                <div class="member-car        .quiz-image-placeholder { width: 100%; height: 200px; border-radius: 15px; display: flex; justify-content: center; align-items: center; font-size: 5rem; margin-bottom: 20px; box-shadow: 0 5px 15px var(--glass-shadow); border: 1px solid var(--glass-border); }
-        .quiz-question { font-size: 1.25rem; font-weight: 600; margin-bottom: 20px; color: var(--text-color); }
-        
-        .quiz-options { display: grid; gap: 12px; }
-        .quiz-btn { background: var(--sub-card-bg); border: 1px solid var(--glass-border); padding: 15px 20px; border-radius: 12px; font-size: 1rem; font-weight: 500; color: var(--text-color); cursor: pointer; transition: all 0.3s ease; text-align: left; display: flex; align-items: center; gap: 10px; }
-        .quiz-btn:hover { background: rgba(139, 92, 246, 0.2); transform: translateX(5px); border-color: var(--accent-color); }
-        .quiz-btn.correct { background: #10b981 !important; color: white !important; border-color: #10b981 !important; }
-        .quiz-btn.wrong { background: #ef4444 !important; color: white !important; border-color: #ef4444 !important; }
-        .quiz-btn:disabled { cursor: not-allowed; transform: none; }
-
-        /* Halaman Hasil Kuis */
-        .quiz-result { text-align: center; display: none; padding: 20px 0; animation: fadeIn 0.6s ease forwards; }
-        .quiz-result h3 { font-size: 2.5rem; color: var(--text-color); margin-bottom: 10px; }
-        .quiz-score-text { font-size: 1.5rem; font-weight: 600; color: var(--accent-color); margin-bottom: 15px; }
-        .stars { font-size: 2.5rem; margin-bottom: 20px; letter-spacing: 5px; }
-        
-        /* Badges */
-        .badges-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 25px; margin-bottom: 30px; }
-        .badge { background: linear-gradient(135deg, #fbbf24, #f59e0b); padding: 10px 20px; border-radius: 50px; color: white; font-weight: bold; font-size: 0.95rem; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); display: flex; align-items: center; gap: 8px; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; transform: scale(0); }
-        .badge:nth-child(2) { animation-delay: 0.2s; background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); }
-        .badge:nth-child(3) { animation-delay: 0.4s; background: linear-gradient(135deg, #ec4899, #db2777); box-shadow: 0 4px 15px rgba(219, 39, 119, 0.4); }
-        @keyframes popIn { to { opacity: 1; transform: scale(1); } }
-
-        .btn-restart { background: var(--accent-color); color: white; border: none; padding: 12px 30px; font-size: 1.1rem; font-weight: 600; border-radius: 50px; cursor: pointer; transition: background 0.3s; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4); }
-        .btn-restart:hover { background: #7c3aed; }
-
-        /* === RESPONSIVE === */
-        @media (max-width: 850px) {
-            nav { flex-direction: column; gap: 15px; border-radius: 20px; padding: 20px; }
-            .nav-links { flex-wrap: wrap; justify-content: center; margin-right: 0; }
-            .theme-toggle { margin-left: 0; }
-            .dropdown-content { position: static; transform: none; box-shadow: none; min-width: 100%; border: 1px solid var(--glass-border); margin-top: 10px; display: none; }
-            .dropdown:hover .dropdown-content { display: block; }
-            #beranda h1 { font-size: 3rem; }
-            .page-content { padding: 25px; }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Liquid Background -->
-    <div class="blobs">
-        <div class="blob"></div>
-        <div class="blob"></div>
-        <div class="blob"></div>
-    </div>
-
-    <!-- Header / Navigasi -->
-    <nav class="glass">
-        <!-- Posisi navigasi di kiri atas -->
-        <ul class="nav-links">
-            <li><a onclick="switchPage('beranda')" id="nav-beranda" class="active">Beranda</a></li>
-            <li><a onclick="switchPage('pengantar')" id="nav-pengantar">Kata Pengantar</a></li>
-            <li><a onclick="switchPage('anggota')" id="nav-anggota">Anggota</a></li>
-            <li class="dropdown">
-                <a>Pembahasan ▾</a>
-                <div class="dropdown-content glass">
-                    <a onclick="switchPage('gerak-dasar')">A. Gerak Dasar Tari</a>
-                    <a onclick="switchPage('unsur-tari')">B. Unsur-Unsur Tari</a>
-                    <a onclick="switchPage('jenis-tari')">C. Jenis-Jenis Tari</a>
-                </div>
-            </li>
-            <!-- =============== FITUR NAVIGASI KUIS (BARU) =============== -->
-            <li class="dropdown">
-                <a>Kuis ▾</a>
-                <div class="dropdown-content glass">
-                    <a onclick="switchPage('kuis-kelas4')">Kuis Kelas 4</a>
-                    <a onclick="switchPage('kuis-kelas5')">Kuis Kelas 5</a>
-                </div>
-            </li>
-        </ul>
-        
-        <!-- Tombol Kapsul Dark/Light Mode -->
-        <div class="theme-toggle" id="themeToggle" title="Ubah Tema">
-            <div class="toggle-circle"></div>
-        </div>
-    </nav>
-
-    <!-- KONTEN UTAMA -->
-    <main>
-        
-        <!-- HALAMAN 1: BERANDA -->
-        <div id="beranda" class="page-content active glass">
-            <h1>SENI TARI</h1>
-            <h3>Kelompok 2</h3>
-            <p>Selamat datang di website Kajian tentang Gerak Dasar, Unsur, dan Klasifikasi Seni Tari karya kelompok 2.</p>
-        </div>
-
-        <!-- HALAMAN 2: KATA PENGANTAR -->
-        <div id="pengantar" class="page-content glass">
-            <h2>Kata Pengantar</h2>
-            <p>Puji syukur kami panjatkan ke hadirat Tuhan Yang Maha Esa. Berkat rahmat, karunia, serta petunjuk-Nya, kami dapat menyelesaikan penyusunan media ini yang berjudul <strong>“Kajian tentang Gerak Dasar, Unsur, dan Klasifikasi Seni Tari”</strong> dengan baik dan tepat waktu. Media ini disusun sebagai bentuk tanggung jawab akademik dalam memenuhi tugas mata kuliah Seni Tari, sekaligus sebagai sarana untuk memperdalam pemahaman mengenai konsep dasar dalam seni tari.</p>
-            <p>Ucapan terima kasih kami sampaikan kepada Ibu Ikha Sulis Setyaningrum, M.Pd., selaku dosen pengampu mata kuliah Seni Tari yang telah memberikan bimbingan, arahan, serta ilmu pengetahuan sehingga media ini dapat tersusun dengan baik. Kami juga menyampaikan terima kasih kepada semua pihak, khususnya teman-teman, yang telah memberikan dukungan, bantuan, serta kerja sama selama proses penyusunan media ini.</p>
-            <p>Media ini disusun dengan harapan dapat menambah wawasan dan pemahaman mengenai gerak dasar tari, unsur-unsur tari, serta klasifikasi seni tari. Kami menyadari bahwa media ini masih memiliki keterbatasan dan belum sepenuhnya sempurna. Oleh karena itu, kami dengan terbuka menerima kritik dan saran yang membangun demi penyempurnaan karya ini di masa mendatang.</p>
-            <p>Akhir kata, semoga media ini dapat memberikan manfaat serta menjadi referensi yang bermanfaat bagi para pembaca.</p>
-        </div>
-
-        <!-- HALAMAN 3: ANGGOTA KELOMPOK -->
-        <div id="anggota" class="page-content glass">
-            <h2>Anggota Kelompok</h2>
-            <div class="member-grid">
-                <div class="member-card"><span class="member-name">M. Awaluddin Kamil</span><span class="member-nim">240103110166</span></div>
                 <div class="member-card"><span class="member-name">Yunita Widya Sari</span><span class="member-nim">240103110152</span></div>
                 <div class="member-card"><span class="member-name">Nurvianti Anggeini</span><span class="member-nim">240103110161</span></div>
                 <div class="member-card"><span class="member-name">Ani Khumairoh</span><span class="member-nim">240103110165</span></div>
@@ -558,7 +456,7 @@
             </div>
         </div>
 
-        <!-- ================= HALAMAN 7: KUIS KELAS 4 (BARU) ================= -->
+        <!-- ================= HALAMAN 7: KUIS KELAS 4 ================= -->
         <div id="kuis-kelas4" class="page-content glass">
             <h2 class="section-title">🟡 Kuis Level 1 (Kelas 4 SD)</h2>
             <p>Uji pemahamanmu tentang dasar-dasar seni tari. Pilih jawaban yang paling tepat!</p>
@@ -571,28 +469,24 @@
                     <div id="quiz-progress-bar-4" class="quiz-progress-bar"></div>
                 </div>
                 
-                <!-- Area Soal -->
                 <div id="quiz-content-4">
                     <div id="quiz-image-4" class="quiz-image-placeholder"></div>
                     <div id="quiz-question-4" class="quiz-question">Loading...</div>
                     <div id="quiz-options-4" class="quiz-options"></div>
                 </div>
 
-                <!-- Area Hasil -->
                 <div id="quiz-result-4" class="quiz-result">
                     <h3>Selesai! 🎉</h3>
                     <div class="stars" id="quiz-stars-4">⭐⭐⭐</div>
                     <div class="quiz-score-text">Skor Kamu: <span id="quiz-score-value-4">0</span> / 10</div>
                     <p>Hebat! Kamu telah menyelesaikan Kuis Level 1.</p>
-                    <div class="badges-container" id="quiz-badges-4">
-                        <!-- Badges di-generate lewat JS -->
-                    </div>
+                    <div class="badges-container" id="quiz-badges-4"></div>
                     <button class="btn-restart" onclick="restartQuiz(4)">Ulangi Kuis 🔄</button>
                 </div>
             </div>
         </div>
 
-        <!-- ================= HALAMAN 8: KUIS KELAS 5 (BARU) ================= -->
+        <!-- ================= HALAMAN 8: KUIS KELAS 5 ================= -->
         <div id="kuis-kelas5" class="page-content glass">
             <h2 class="section-title">🔵 Kuis Level 2 (Kelas 5-6 SD)</h2>
             <p>Kuis ini membutuhkan pemahaman yang lebih dalam, skenario roleplay, dan ketelitian. Buktikan kamu Ahli Tari!</p>
@@ -605,22 +499,18 @@
                     <div id="quiz-progress-bar-5" class="quiz-progress-bar"></div>
                 </div>
                 
-                <!-- Area Soal -->
                 <div id="quiz-content-5">
                     <div id="quiz-image-5" class="quiz-image-placeholder"></div>
                     <div id="quiz-question-5" class="quiz-question">Loading...</div>
                     <div id="quiz-options-5" class="quiz-options"></div>
                 </div>
 
-                <!-- Area Hasil -->
                 <div id="quiz-result-5" class="quiz-result">
                     <h3>Luar Biasa! 🏆</h3>
                     <div class="stars" id="quiz-stars-5">⭐⭐⭐</div>
                     <div class="quiz-score-text">Skor Kamu: <span id="quiz-score-value-5">0</span> / 10</div>
                     <p>Kamu telah membuktikan kemampuanmu di Kuis Level 2.</p>
-                    <div class="badges-container" id="quiz-badges-5">
-                        <!-- Badges di-generate lewat JS -->
-                    </div>
+                    <div class="badges-container" id="quiz-badges-5"></div>
                     <button class="btn-restart" onclick="restartQuiz(5)">Ulangi Kuis 🔄</button>
                 </div>
             </div>
@@ -630,23 +520,49 @@
 
     <!-- SCRIPT LOGIKA HALAMAN & TEMA & KUIS -->
     <script>
-        // === FUNGSI PINDAH HALAMAN (VIRTUAL PAGES) ===
+        // === MENAMPILKAN TOOLTIP DOWNLOAD SETELAH 3.5 DETIK ===
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const tooltip = document.getElementById('downloadTooltip');
+                if (tooltip) {
+                    tooltip.classList.add('show');
+                    
+                    // Hilang otomatis setelah 6 detik muncul (opsional, agar tidak ganggu terus)
+                    setTimeout(() => {
+                        tooltip.classList.remove('show');
+                    }, 6000);
+                }
+            }, 3500); // Muncul pada detik ke 3.5
+        });
+
+        // === FUNGSI PINDAH HALAMAN ===
         function switchPage(pageId) {
+            // 1. Tampilkan Halaman yang Dipilih
             const pages = document.querySelectorAll('.page-content');
             pages.forEach(page => page.classList.remove('active'));
 
             const activePage = document.getElementById(pageId);
             if(activePage) activePage.classList.add('active');
 
-            const navLinks = document.querySelectorAll('.nav-links a');
+            // 2. Beri Penanda Aktif di Navigasi
+            const navLinks = document.querySelectorAll('nav a');
             navLinks.forEach(link => link.classList.remove('active'));
             const activeNav = document.getElementById('nav-' + pageId);
             if(activeNav) activeNav.classList.add('active');
 
+            // 3. TUTUP SEMUA DROPDOWN SETELAH DIKLIK
+            const dropdowns = document.querySelectorAll('.dropdown-content');
+            dropdowns.forEach(dd => {
+                dd.style.display = 'none'; // Paksa sembunyi sesaat
+                setTimeout(() => {
+                    dd.style.display = ''; // Kembalikan ke kontrol CSS
+                }, 100);
+            });
+
+            // 4. Scroll Otomatis ke Atas
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // === FUNGSI DARK/LIGHT MODE ===
         const themeToggle = document.getElementById('themeToggle');
         const htmlElement = document.documentElement;
         themeToggle.addEventListener('click', () => {
@@ -654,9 +570,6 @@
             htmlElement.setAttribute('data-theme', currentTheme === 'light' ? 'dark' : 'light');
         });
 
-        // ================= LOGIKA KUIS (BARU) =================
-
-        // Data Kuis Kelas 4 (10 Soal)
         const dataKuis4 = [
             { q: "Gerak dasar tari adalah…", emoji: "💃", color: "linear-gradient(45deg, #ff9a9e, #fecfef)", options: ["A. Gerakan olahraga", "B. Gerakan tubuh dalam tarian", "C. Gerakan bebas tanpa aturan", "D. Gerakan sehari-hari"], ans: 1 },
             { q: "Gerakan yang dilakukan hanya untuk keindahan disebut…", emoji: "✨", color: "linear-gradient(45deg, #a1c4fd, #c2e9fb)", options: ["A. Gerak maknawi", "B. Gerak cepat", "C. Gerak murni", "D. Gerak kuat"], ans: 2 },
@@ -670,7 +583,6 @@
             { q: "Tari tunggal adalah tarian yang dibawakan oleh…", emoji: "👤", color: "linear-gradient(45deg, #a18cd1, #fbc2eb)", options: ["A. Banyak orang", "B. Dua orang", "C. Satu orang", "D. Satu kelompok"], ans: 2 }
         ];
 
-        // Data Kuis Kelas 5 (10 Soal)
         const dataKuis5 = [
             { q: "Gerak tari dapat berfungsi sebagai alat komunikasi karena…", emoji: "💬", color: "linear-gradient(45deg, #84fab0, #8fd3f4)", options: ["A. Menggunakan suara yang lantang", "B. Menggunakan tulisan di panggung", "C. Menggunakan gerak tubuh untuk sebar pesan", "D. Hanya menggunakan musik saja"], ans: 2 },
             { q: "Gerak murni tidak memiliki arti khusus, fungsinya adalah untuk…", emoji: "🌸", color: "linear-gradient(45deg, #fbc2eb, #a6c1ee)", options: ["A. Menyampaikan cerita pahlawan", "B. Memperindah gerakan tarian", "C. Menjelaskan budaya suatu daerah", "D. Menunjukkan kemarahan"], ans: 1 },
@@ -684,29 +596,24 @@
             { q: "[Flashcard] Coba tebak! Benda 'Selendang' yang melingkar di leher penari termasuk dalam unsur…", emoji: "🧣", color: "linear-gradient(45deg, #84fab0, #8fd3f4)", options: ["A. Properti Tari", "B. Tata Rias", "C. Tata Iringan", "D. Wirasa"], ans: 0 }
         ];
 
-        // State Kuis
         let stateKuis = {
             4: { index: 0, score: 0, data: dataKuis4 },
             5: { index: 0, score: 0, data: dataKuis5 }
         };
 
-        // Fungsi Render Kuis
         function renderQuiz(level) {
             const state = stateKuis[level];
             const data = state.data[state.index];
             
-            // Update Progress
             const progressPercent = ((state.index) / state.data.length) * 100;
             document.getElementById(`quiz-progress-bar-${level}`).style.width = progressPercent + '%';
             document.getElementById(`quiz-progress-text-${level}`).innerText = `Soal ${state.index + 1} dari ${state.data.length}`;
 
-            // Render Gambar Placeholder & Pertanyaan
             const imgBox = document.getElementById(`quiz-image-${level}`);
             imgBox.style.background = data.color;
             imgBox.innerHTML = `<span>${data.emoji}</span>`;
             document.getElementById(`quiz-question-${level}`).innerText = data.q;
 
-            // Render Pilihan Jawaban
             const optionsBox = document.getElementById(`quiz-options-${level}`);
             optionsBox.innerHTML = "";
             data.options.forEach((opt, idx) => {
@@ -718,13 +625,11 @@
             });
         }
 
-        // Fungsi Cek Jawaban
         function checkAnswer(level, selectedIdx, btnElement) {
             const state = stateKuis[level];
             const correctIdx = state.data[state.index].ans;
             const allBtns = document.getElementById(`quiz-options-${level}`).querySelectorAll('.quiz-btn');
             
-            // Matikan semua tombol
             allBtns.forEach(b => b.disabled = true);
 
             if (selectedIdx === correctIdx) {
@@ -732,10 +637,9 @@
                 state.score++;
             } else {
                 btnElement.classList.add('wrong');
-                allBtns[correctIdx].classList.add('correct'); // Tunjukkan jawaban benar
+                allBtns[correctIdx].classList.add('correct');
             }
 
-            // Lanjut soal atau selesai
             setTimeout(() => {
                 state.index++;
                 if (state.index < state.data.length) {
@@ -746,27 +650,22 @@
             }, 1200);
         }
 
-        // Fungsi Selesai Kuis
         function finishQuiz(level) {
             const state = stateKuis[level];
             
-            // Sembunyikan konten, Tampilkan Hasil
             document.getElementById(`quiz-content-${level}`).style.display = 'none';
             document.getElementById(`quiz-progress-bar-${level}`).style.width = '100%';
             document.getElementById(`quiz-progress-text-${level}`).innerText = "Kuis Selesai!";
             document.getElementById(`quiz-result-${level}`).style.display = 'block';
 
-            // Set Skor
             document.getElementById(`quiz-score-value-${level}`).innerText = state.score;
 
-            // Logika Bintang
             let stars = "⭐";
             if(state.score >= 4) stars = "⭐⭐";
             if(state.score >= 7) stars = "⭐⭐⭐⭐";
             if(state.score === 10) stars = "⭐⭐⭐⭐⭐";
             document.getElementById(`quiz-stars-${level}`).innerText = stars;
 
-            // Logika Badges (Gamifikasi)
             const badgesBox = document.getElementById(`quiz-badges-${level}`);
             badgesBox.innerHTML = "";
             
@@ -785,7 +684,6 @@
             }
         }
 
-        // Fungsi Ulangi Kuis
         function restartQuiz(level) {
             stateKuis[level].index = 0;
             stateKuis[level].score = 0;
@@ -794,7 +692,6 @@
             renderQuiz(level);
         }
 
-        // Inisialisasi awal kuis saat web dibuka
         renderQuiz(4);
         renderQuiz(5);
     </script>
