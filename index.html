@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seni Tari - Kelompok 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === VARIABEL WARNA === */
+        :root {
+            --bg-color: #f3f4f6;
+            --text-color: #1f2937;
+            --text-muted: #4b5563;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: rgba(0, 0, 0, 0.05);
+            --blob-1: #ffb6ff;
+            --blob-2: #b3cdd1;
+            --blob-3: #a8edea;
+            --toggle-bg: #e5e7eb;
+            --toggle-btn: #ffffff;
+            --accent-color: #8b5cf6;
+            --sub-card-bg: rgba(255, 255, 255, 0.3);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #111827;
+            --text-color: #f9fafb;
+            --text-muted: #d1d5db;
+            --glass-bg: rgba(17, 24, 39, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: rgba(0, 0, 0, 0.3);
+            --blob-1: #4c1d95;
+            --blob-2: #0e7490;
+            --blob-3: #1d4ed8;
+            --toggle-bg: #374151;
+            --toggle-btn: #111827;
+            --accent-color: #a78bfa;
+            --sub-card-bg: rgba(0, 0, 0, 0.2);
+        }
+
+        /* === RESET & BASE === */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); overflow-x: hidden; transition: background-color 0.5s ease, color 0.5s ease; min-height: 100vh; }
+
+        /* === LIQUID BACKGROUND BLOBS === */
+        .blobs { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; overflow: hidden; filter: blur(60px); }
+        .blob { position: absolute; border-radius: 50%; animation: float 15s infinite alternate ease-in-out; opacity: 0.8; transition: background 0.5s ease; }
+        .blob:nth-child(1) { width: 400px; height: 400px; background: var(--blob-1); top: -10%; left: -10%; }
+        .blob:nth-child(2) { width: 500px; height: 500px; background: var(--blob-2); bottom: -20%; right: -10%; animation-delay: -5s; }
+        .blob:nth-child(3) { width: 350px; height: 350px; background: var(--blob-3); top: 40%; left: 40%; animation-delay: -10s; }
+
+        @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(50px, 50px) scale(1.1); } }
+
+        /* === GLASSMORPHISM KELAS UTAMA === */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px var(--glass-shadow);
+            transition: all 0.5s ease;
+        }
+
+        /* === NAVIGASI === */
+        nav {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 95%; max-width: 1200px; padding: 15px 30px;
+            display: flex; justify-content: space-between; align-items: center; 
+            z-index: 1000; border-radius: 50px;
+        }
+
+        .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; margin-right: auto; } 
+        .nav-links a { text-decoration: none; color: var(--text-color); font-weight: 600; font-size: 14px; transition: color 0.3s ease; cursor: pointer; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-color); }
+
+        /* === MENU DROPDOWN (JENDELA MENGAMBANG) === */
+        .dropdown { position: relative; }
+        .dropdown > a { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+        
+        .dropdown-content {
+            display: block; position: absolute; top: 150%; left: 0; 
+            min-width: 240px; padding: 10px; border-radius: 16px;
+            opacity: 0; visibility: hidden; transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .dropdown:hover .dropdown-content { opacity: 1; visibility: visible; top: 120%; }
+        .dropdown-content a { display: block; padding: 12px 15px; border-radius: 10px; font-weight: 500; font-size: 13px; margin-bottom: 5px; }
+        .dropdown-content a:hover { background: rgba(139, 92, 246, 0.15); color: var(--accent-color); }
+
+        /* === TOMBOL THEME TOGGLE (KAPSUL) === */
+        .theme-toggle { width: 60px; height: 30px; background-color: var(--toggle-bg); border-radius: 50px; display: flex; align-items: center; padding: 5px; cursor: pointer; transition: background-color 0.5s ease; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); margin-left: 20px; }
+        .toggle-circle { width: 22px; height: 22px; background-color: var(--toggle-btn); border-radius: 50%; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.5s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        [data-theme="dark"] .toggle-circle { transform: translateX(28px); }
+
+        /* === LAYOUT KONTEN UTAMA (SISTEM HALAMAN VIRTUAL) === */
+        main { padding: 120px 20px 50px 20px; max-width: 900px; margin: 0 auto; }
+        
+        .page-content {
+            display: none; 
+            animation: fadeIn 0.6s ease forwards;
+            padding: 40px;
+        }
+
+        .page-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === BERANDA (HERO) === */
+        #beranda { text-align: center; padding: 80px 40px; }
+        #beranda h1 { font-size: 4.5rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 5px; background: linear-gradient(45deg, var(--text-color), var(--accent-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        #beranda h3 { font-size: 1.5rem; font-weight: 400; color: var(--accent-color); letter-spacing: 5px; text-transform: uppercase; margin-bottom: 30px; }
+        #beranda p { font-size: 1.2rem; line-height: 1.8; text-align: center; color: var(--text-color); font-weight: 300; }
+
+        /* === TYPOGRAPHY MATERI === */
+        h2 { font-size: 2rem; margin-bottom: 25px; border-bottom: 2px solid var(--glass-border); padding-bottom: 10px; display: inline-block; color: var(--text-color); }
+        .section-title { font-size: 1.8rem; color: var(--accent-color); margin-bottom: 20px; border-bottom: none; }
+        p { line-height: 1.8; margin-bottom: 15px; color: var(--text-muted); text-align: justify; font-size: 15px; }
+
+        /* Kartu Sub-Materi */
+        .sub-materi { background: var(--sub-card-bg); border-left: 4px solid var(--accent-color); padding: 20px; margin: 20px 0; border-radius: 0 12px 12px 0; transition: transform 0.3s ease; }
+        .sub-materi:hover { transform: translateX(5px); }
+        .sub-materi h3 { margin-bottom: 10px; color: var(--text-color); font-size: 1.2rem; }
+        .sub-materi h4 { margin: 15px 0 5px 0; color: var(--accent-color); font-size: 1.05rem; }
+        ul { margin-left: 20px; margin-bottom: 15px; color: var(--text-muted); line-height: 1.8; }
+        li { margin-bottom: 8px; }
+
+        /* === GRID ANGGOTA === */
+        .member-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; margin-top: 20px; }
+        .member-card { background: rgba(255, 255, 255, 0.1); padding: 15px 20px; border-radius: 15px; border: 1px solid var(--glass-border); display: flex; flex-direction: column; transition: transform 0.3s ease; }
+        .member-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.2); }
+        .member-name { font-weight: 600; font-size: 1.1rem; }
+        .member-nim { font-size: 0.9rem; color: var(--accent-color); margin-top: 5px; font-weight: 600; }
+
+        /* ================= KUIS UI (BARU) ================= */
+        .quiz-wrapper { margin-top: 20px; }
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-weight: 600; }
+        .quiz-progress-bg { width: 100%; height: 12px; background: rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden; margin-bottom: 25px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
+        .quiz-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #8b5cf6, #d946ef); transition: width 0.4s ease; border-radius: 10px; }
+        
+        .quiz-image-placeholder { width: 100%; height: 200px; border-radius: 15px; display: flex; justify-content: center; align-items: center; font-size: 5rem; margin-bottom: 20px; box-shadow: 0 5px 15px var(--glass-shadow); border: 1px solid var(--glass-border); }
+        .quiz-question { font-size: 1.25rem; font-weight: 600; margin-bottom: 20px; color: var(--text-color); }
+        
+        .quiz-options { display: grid; gap: 12px; }
+        .quiz-btn { background: var(--sub-card-bg); border: 1px solid var(--glass-border); padding: 15px 20px; border-radius: 12px; font-size: 1rem; font-weight: 500; color: var(--text-color); cursor: pointer; transition: all 0.3s ease; text-align: left; display: flex; align-items: center; gap: 10px; }
+        .quiz-btn:hover { background: rgba(139, 92, 246, 0.2); transform: translateX(5px); border-color: var(--accent-color); }
+        .quiz-btn.correct { background: #10b981 !important; color: white !important; border-color: #10b981 !important; }
+        .quiz-btn.wrong { background: #ef4444 !important; color: white !important; border-color: #ef4444 !important; }
+        .quiz-btn:disabled { cursor: not-allowed; transform: none; }
+
+        /* Halaman Hasil Kuis */
+        .quiz-result { text-align: center; display: none; padding: 20px 0; animation: fadeIn 0.6s ease forwards; }
+        .quiz-result h3 { font-size: 2.5rem; color: var(--text-color); margin-bottom: 10px; }
+        .quiz-score-text { font-size: 1.5rem; font-weight: 600; color: var(--accent-color); margin-bottom: 15px; }
+        .stars { font-size: 2.5rem; margin-bottom: 20px; letter-spacing: 5px; }
+        
+        /* Badges */
+        .badges-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 25px; margin-bottom: 30px; }
+        .badge { background: linear-gradient(135deg, #fbbf24, #f59e0b); padding: 10px 20px; border-radius: 50px; color: white; font-weight: bold; font-size: 0.95rem; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); display: flex; align-items: center; gap: 8px; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; transform: scale(0); }
+        .badge:nth-child(2) { animation-delay: 0.2s; background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); }
+        .badge:nth-child(3) { animation-delay: 0.4s; background: linear-gradient(135deg, #ec4899, #db2777); box-shadow: 0 4px 15px rgba(219, 39, 119, 0.4); }
+        @keyframes popIn { to { opacity: 1; transform: scale(1); } }
+
+        .btn-restart { background: var(--accent-color); color: white; border: none; padding: 12px 30px; font-size: 1.1rem; font-weight: 600; border-radius: 50px; cursor: pointer; transition: background 0.3s; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4); }
+        .btn-restart:hover { background: #7c3aed; }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 850px) {
+            nav { flex-direction: column; gap: 15px; border-radius: 20px; padding: 20px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; margin-right: 0; }
+            .theme-toggle { margin-left: 0; }
+            .dropdown-content { position: static; transform: none; box-shadow: none; min-width: 100%; border: 1px solid var(--glass-border); margin-top: 10px; display: none; }
+            .dropdown:hover .dropdown-content { display: block; }
+            #beranda h1 { font-size: 3rem; }
+            .page-content { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Liquid Background -->
+    <div class="blobs">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <!-- Header / Navigasi -->
+    <nav class="glass">
+        <!-- Posisi navigasi di kiri atas -->
+        <ul class="nav-links">
+            <li><a onclick="switchPage('beranda')" id="nav-beranda" class="active">Beranda</a></li>
+            <li><a onclick="switchPage('pengantar')" id="nav-pengantar">Kata Pengantar</a></li>
+            <li><a onclick="switchPage('anggota')" id="nav-anggota">Anggota</a></li>
+            <li class="dropdown">
+                <a>Pembahasan ▾</a>
+                <div class="dropdown-content glass">
+                    <a onclick="switchPage('gerak-dasar')">A. Gerak Dasar Tari</a>
+                    <a onclick="switchPage('unsur-tari')">B. Unsur-Unsur Tari</a>
+                    <a onclick="switchPage('jenis-tari')">C. Jenis-Jenis Tari</a>
+                </div>
+            </li>
+            <!-- =============== FITUR NAVIGASI KUIS (BARU) =============== -->
+            <li class="dropdown">
+                <a>Kuis ▾</a>
+                <div class="dropdown-content glass">
+                    <a onclick="switchPage('kuis-kelas4')">Kuis Kelas 4</a>
+                    <a onclick="switchPage('kuis-kelas5')">Kuis Kelas 5</a>
+                </div>
+            </li>
+        </ul>
+        
+        <!-- Tombol Kapsul Dark/Light Mode -->
+        <div class="theme-toggle" id="themeToggle" title="Ubah Tema">
+            <div class="toggle-circle"></div>
+        </div>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <main>
+        
+        <!-- HALAMAN 1: BERANDA -->
+        <div id="beranda" class="page-content active glass">
+            <h1>SENI TARI</h1>
+            <h3>Kelompok 2</h3>
+            <p>Selamat datang di website Kajian tentang Gerak Dasar, Unsur, dan Klasifikasi Seni Tari karya kelompok 2.</p>
+        </div>
+
+        <!-- HALAMAN 2: KATA PENGANTAR -->
+        <div id="pengantar" class="page-content glass">
+            <h2>Kata Pengantar</h2>
+            <p>Puji syukur kami panjatkan ke hadirat Tuhan Yang Maha Esa. Berkat rahmat, karunia, serta petunjuk-Nya, kami dapat menyelesaikan penyusunan media ini yang berjudul <strong>“Kajian tentang Gerak Dasar, Unsur, dan Klasifikasi Seni Tari”</strong> dengan baik dan tepat waktu. Media ini disusun sebagai bentuk tanggung jawab akademik dalam memenuhi tugas mata kuliah Seni Tari, sekaligus sebagai sarana untuk memperdalam pemahaman mengenai konsep dasar dalam seni tari.</p>
+            <p>Ucapan terima kasih kami sampaikan kepada Ibu Ikha Sulis Setyaningrum, M.Pd., selaku dosen pengampu mata kuliah Seni Tari yang telah memberikan bimbingan, arahan, serta ilmu pengetahuan sehingga media ini dapat tersusun dengan baik. Kami juga menyampaikan terima kasih kepada semua pihak, khususnya teman-teman, yang telah memberikan dukungan, bantuan, serta kerja sama selama proses penyusunan media ini.</p>
+            <p>Media ini disusun dengan harapan dapat menambah wawasan dan pemahaman mengenai gerak dasar tari, unsur-unsur tari, serta klasifikasi seni tari. Kami menyadari bahwa media ini masih memiliki keterbatasan dan belum sepenuhnya sempurna. Oleh karena itu, kami dengan terbuka menerima kritik dan saran yang membangun demi penyempurnaan karya ini di masa mendatang.</p>
+            <p>Akhir kata, semoga media ini dapat memberikan manfaat serta menjadi referensi yang bermanfaat bagi para pembaca.</p>
+        </div>
+
+        <!-- HALAMAN 3: ANGGOTA KELOMPOK -->
+        <div id="anggota" class="page-content glass">
+            <h2>Anggota Kelompok</h2>
+            <div class="member-grid">
+                <div class="member-card"><span class="member-name">M. Awaluddin Kamil</span><span class="member-nim">240103110166</span></div>
+                <div class="member-card"><span class="member-name">Yunita Widya Sari</span><span class="member-nim">240103110152</span></div>
+                <div class="member-card"><span class="member-name">Nurvianti Anggeini</span><span class="member-nim">240103110161</span></div>
+                <div class="member-card"><span class="member-name">Ani Khumairoh</span><span class="member-nim">240103110165</span></div>
+                <div class="member-card"><span class="member-name">Elfa Farhana Billah</span><span class="member-nim">240103110162</span></div>
+                <div class="member-card"><span class="member-name">Fatimatuz Zahro</span><span class="member-nim">240103110159</span></div>
+                <div class="member-card"><span class="member-name">Itsna Cahya Aziziyah</span><span class="member-nim">240103110163</span></div>
+                <div class="member-card"><span class="member-name">Yusi Maharani</span><span class="member-nim">240103110177</span></div>
+                <div class="member-card"><span class="member-name">Dinda Zahrotun Nafisah</span><span class="member-nim">240103110181</span></div>
+                <div class="member-card"><span class="member-name">Alifiah Nur Hidayaturrofi’ah</span><span class="member-nim">240103110157</span></div>
+            </div>
+        </div>
+
+        <!-- HALAMAN 4: PEMBAHASAN A -->
+        <div id="gerak-dasar" class="page-content glass">
+            <h2 class="section-title">🟢 A. Gerak Dasar Tari</h2>
+            <p>Gerak dasar tari adalah gerakan tubuh yang menjadi dasar dalam sebuah tarian. Gerakan dalam tari tidak hanya sekadar bergerak, tetapi merupakan cara penari untuk menyampaikan perasaan, ide, dan pesan kepada penonton. Jadi, gerakan tari bisa dianggap sebagai bahasa tubuh yang memiliki arti dan keindahan. Gerakan tersebut disusun dengan rapi sehingga terlihat indah, berirama, dan mudah dipahami.</p>
+            <p>Dalam seni tari, gerakan juga berfungsi sebagai alat komunikasi, artinya penari dapat “berbicara” kepada penonton melalui gerakan tubuhnya tanpa menggunakan kata-kata. Oleh karena itu, gerak dasar sangat penting karena menjadi fondasi utama dalam menciptakan dan mempelajari tarian.</p>
+
+            <div class="sub-materi">
+                <h3>1. Gerak Murni</h3>
+                <p>Gerak murni adalah gerakan tari yang dilakukan hanya untuk keindahan saja dan tidak memiliki arti khusus. Gerakan ini lebih menonjolkan keindahan bentuk, keluwesan tubuh, serta keseimbangan gerakan penari.</p>
+                <p>Gerak murni biasanya digunakan untuk memperindah tarian dan membuat gerakan terlihat lebih menarik. Walaupun tidak memiliki makna tertentu, gerak ini tetap penting karena dapat memperkaya variasi gerakan dalam sebuah tarian. Contoh gerak murni antara lain putaran tangan yang halus, langkah kaki yang berirama, dan ayunan tubuh yang lembut. Dalam ilmu tari, gerak ini disebut juga gerak non-makna (non-representatif).</p>
+            </div>
+
+            <div class="sub-materi">
+                <h3>2. Gerak Maknawi</h3>
+                <p>Gerak maknawi adalah gerakan tari yang memiliki arti atau pesan tertentu. Gerakan ini biasanya berasal dari kegiatan sehari-hari yang kemudian diolah atau dibentuk menjadi gerakan tari yang indah.</p>
+                <p>Gerak maknawi berfungsi untuk menyampaikan cerita, pesan, atau nilai budaya kepada penonton. Oleh karena itu, gerakan ini sering digunakan dalam tarian yang memiliki cerita atau makna tertentu. Contohnya seperti gerakan menanam padi yang melambangkan kehidupan petani, gerakan menyapa yang menunjukkan sikap sopan santun, dan gerakan memetik bunga yang menggambarkan kelembutan. Gerak ini disebut juga gerak bermakna (representatif).</p>
+            </div>
+
+            <div class="sub-materi">
+                <h3>3. Unsur Gerak Dasar Tari</h3>
+                <p>Dalam tari, gerakan tidak berdiri sendiri, tetapi dipengaruhi oleh tiga unsur penting yaitu ruang, waktu, dan tenaga. Ketiga unsur ini saling bekerja sama untuk menciptakan gerakan yang indah dan bermakna.</p>
+                
+                <h4>a. Ruang</h4>
+                <p>Ruang adalah tempat penari bergerak. Ruang dibagi menjadi dua, yaitu ruang pribadi dan ruang panggung. Ruang pribadi adalah ruang yang digunakan oleh tubuh penari seperti gerakan tangan, kaki, dan badan. Sedangkan ruang panggung adalah tempat penari tampil.</p>
+                <p>Ruang juga berfungsi untuk menentukan arah gerakan serta membentuk pola lantai seperti garis lurus, lingkaran, atau zig-zag. Dengan penggunaan ruang yang baik, tarian akan terlihat lebih rapi dan menarik.</p>
+
+                <h4>b. Waktu</h4>
+                <p>Waktu dalam tari berkaitan dengan tempo (cepat atau lambat), ritme (irama gerakan), dan durasi (lama gerakan). Tempo dapat dibagi menjadi lambat, sedang, dan cepat.</p>
+                <p>Pengaturan waktu sangat penting agar gerakan penari sesuai dengan musik pengiring. Jika waktu diatur dengan baik, maka tarian akan terlihat selaras dan enak dilihat.</p>
+
+                <h4>c. Tenaga</h4>
+                <p>Tenaga adalah kekuatan yang digunakan penari saat melakukan gerakan. Tenaga dapat berupa lembut, kuat, ringan, atau tegas.</p>
+                <p>Penggunaan tenaga sangat memengaruhi ekspresi dan suasana tarian. Misalnya, gerakan yang lembut akan memberi kesan halus, sedangkan gerakan yang kuat akan memberi kesan tegas dan bersemangat.</p>
+            </div>
+        </div>
+
+        <!-- HALAMAN 5: PEMBAHASAN B -->
+        <div id="unsur-tari" class="page-content glass">
+            <h2 class="section-title">🟢 B. Unsur-Unsur Tari</h2>
+            <p>Unsur tari adalah bagian-bagian penting yang membentuk sebuah tarian sehingga menjadi utuh dan indah. Unsur-unsur ini saling berhubungan dan tidak dapat dipisahkan karena bersama-sama menciptakan tarian yang menarik dan bermakna.</p>
+
+            <div class="sub-materi">
+                <h3>1. Wiraga (Raga)</h3>
+                <p>Wiraga adalah kemampuan penari dalam menggerakkan tubuh dengan baik dan benar. Gerakan harus terlihat jelas, luwes, seimbang, dan sesuai dengan teknik tari. Wiraga sangat penting karena tubuh penari adalah alat utama dalam menampilkan tarian. Jika gerakan penari baik, maka tarian akan terlihat indah dan mudah dipahami.</p>
+            </div>
+
+            <div class="sub-materi">
+                <h3>2. Wirama (Irama)</h3>
+                <p>Wirama adalah kesesuaian antara gerakan tari dengan irama musik. Gerakan penari harus mengikuti tempo dan ketukan musik agar terlihat selaras. Jika gerakan dan musik tidak sesuai, maka tarian akan terlihat kurang rapi. Oleh karena itu, wirama membantu menciptakan keselarasan antara gerak dan musik.</p>
+            </div>
+
+            <div class="sub-materi">
+                <h3>3. Wirasa (Rasa)</h3>
+                <p>Wirasa adalah kemampuan penari dalam menjiwai dan mengekspresikan perasaan dalam tarian. Penari harus bisa menunjukkan emosi seperti senang, sedih, atau semangat melalui gerakan dan ekspresi wajah. Wirasa sangat penting agar penonton dapat merasakan pesan yang disampaikan dalam tarian.</p>
+            </div>
+
+            <div class="sub-materi">
+                <h3>4. Tata Rias</h3>
+                <p>Tata rias adalah riasan wajah yang digunakan penari untuk memperjelas karakter dan memperindah penampilan. Tata rias membantu penonton memahami peran yang dimainkan oleh penari.</p>
+            </div>
+
+            <div class="sub-materi">
+                <h3>5. Tata Busana</h3>
+                <p>Tata busana adalah pakaian yang dikenakan penari saat tampil. Busana biasanya disesuaikan dengan tema dan budaya tarian. Busana tidak hanya memperindah penampilan, tetapi juga menunjukkan identitas dan ciri khas suatu tarian.</p>
+            </div>
+
+            <div class="sub-materi">
+                <h3>6. Iringan Tari</h3>
+                <p>Iringan tari adalah musik atau suara yang mengiringi tarian. Iringan berfungsi untuk mengatur tempo, menciptakan suasana, dan membantu penari mengikuti ritme gerakan. Iringan bisa berupa musik tradisional, modern, atau suara lainnya.</p>
+            </div>
+
+            <div class="sub-materi">
+                <h3>7. Properti Tari</h3>
+                <p>Properti tari adalah alat bantu yang digunakan dalam tarian, seperti kipas, selendang, payung, atau pedang. Properti digunakan untuk memperindah gerakan dan memperkuat makna dalam tarian.</p>
+            </div>
+        </div>
+
+        <!-- HALAMAN 6: PEMBAHASAN C -->
+        <div id="jenis-tari" class="page-content glass">
+            <h2 class="section-title">🟢 C. Jenis-Jenis Tari</h2>
+            <p>Jenis-jenis tari adalah pengelompokan tarian berdasarkan fungsi, jumlah penari, dan gaya atau bentuknya. Hal ini membantu kita memahami berbagai macam tarian yang ada di masyarakat.</p>
+
+            <div class="sub-materi">
+                <h3>1. Berdasarkan Fungsinya</h3>
+                <p>Tari dapat dibedakan berdasarkan tujuan atau fungsinya dalam kehidupan masyarakat.</p>
+                <ul>
+                    <li><strong>Tari upacara</strong> adalah tarian yang digunakan dalam kegiatan adat atau keagamaan dan bersifat sakral. Tarian ini biasanya mengikuti aturan tertentu dan tidak boleh diubah sembarangan.</li>
+                    <li><strong>Tari hiburan</strong> adalah tarian yang bertujuan untuk menghibur penonton. Gerakannya lebih bebas dan mudah dinikmati.</li>
+                    <li><strong>Tari pertunjukan</strong> adalah tarian yang dipentaskan di atas panggung dengan persiapan yang matang, seperti latihan, kostum, dan tata panggung.</li>
+                </ul>
+            </div>
+
+            <div class="sub-materi">
+                <h3>2. Berdasarkan Jumlah Penari</h3>
+                <ul>
+                    <li><strong>Tari tunggal</strong> adalah tarian yang dibawakan oleh satu orang penari. Penari harus memiliki kemampuan yang baik karena tampil sendiri.</li>
+                    <li><strong>Tari berpasangan</strong> adalah tarian yang dibawakan oleh dua penari. Tarian ini membutuhkan kerja sama dan kekompakan.</li>
+                    <li><strong>Tari kelompok</strong> adalah tarian yang dibawakan oleh lebih dari dua penari. Tarian ini menekankan kekompakan dan pola lantai yang rapi.</li>
+                </ul>
+            </div>
+
+            <div class="sub-materi">
+                <h3>3. Berdasarkan Gaya</h3>
+                <ul>
+                    <li><strong>Tari tradisional</strong> adalah tarian yang berasal dari budaya daerah dan diwariskan secara turun-temurun.</li>
+                    <li><strong>Tari kreasi baru</strong> adalah tarian yang merupakan pengembangan dari tari tradisional dengan tambahan inovasi baru.</li>
+                    <li><strong>Tari modern/kontemporer</strong> adalah tarian yang lebih bebas dan mengikuti perkembangan zaman.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ================= HALAMAN 7: KUIS KELAS 4 (BARU) ================= -->
+        <div id="kuis-kelas4" class="page-content glass">
+            <h2 class="section-title">🟡 Kuis Level 1 (Kelas 4 SD)</h2>
+            <p>Uji pemahamanmu tentang dasar-dasar seni tari. Pilih jawaban yang paling tepat!</p>
+            
+            <div id="quiz-app-4" class="quiz-wrapper">
+                <div class="quiz-header">
+                    <span id="quiz-progress-text-4">Soal 1 dari 10</span>
+                </div>
+                <div class="quiz-progress-bg">
+                    <div id="quiz-progress-bar-4" class="quiz-progress-bar"></div>
+                </div>
+                
+                <!-- Area Soal -->
+                <div id="quiz-content-4">
+                    <div id="quiz-image-4" class="quiz-image-placeholder"></div>
+                    <div id="quiz-question-4" class="quiz-question">Loading...</div>
+                    <div id="quiz-options-4" class="quiz-options"></div>
+                </div>
+
+                <!-- Area Hasil -->
+                <div id="quiz-result-4" class="quiz-result">
+                    <h3>Selesai! 🎉</h3>
+                    <div class="stars" id="quiz-stars-4">⭐⭐⭐</div>
+                    <div class="quiz-score-text">Skor Kamu: <span id="quiz-score-value-4">0</span> / 10</div>
+                    <p>Hebat! Kamu telah menyelesaikan Kuis Level 1.</p>
+                    <div class="badges-container" id="quiz-badges-4">
+                        <!-- Badges di-generate lewat JS -->
+                    </div>
+                    <button class="btn-restart" onclick="restartQuiz(4)">Ulangi Kuis 🔄</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= HALAMAN 8: KUIS KELAS 5 (BARU) ================= -->
+        <div id="kuis-kelas5" class="page-content glass">
+            <h2 class="section-title">🔵 Kuis Level 2 (Kelas 5-6 SD)</h2>
+            <p>Kuis ini membutuhkan pemahaman yang lebih dalam, skenario roleplay, dan ketelitian. Buktikan kamu Ahli Tari!</p>
+            
+            <div id="quiz-app-5" class="quiz-wrapper">
+                <div class="quiz-header">
+                    <span id="quiz-progress-text-5">Soal 1 dari 10</span>
+                </div>
+                <div class="quiz-progress-bg">
+                    <div id="quiz-progress-bar-5" class="quiz-progress-bar"></div>
+                </div>
+                
+                <!-- Area Soal -->
+                <div id="quiz-content-5">
+                    <div id="quiz-image-5" class="quiz-image-placeholder"></div>
+                    <div id="quiz-question-5" class="quiz-question">Loading...</div>
+                    <div id="quiz-options-5" class="quiz-options"></div>
+                </div>
+
+                <!-- Area Hasil -->
+                <div id="quiz-result-5" class="quiz-result">
+                    <h3>Luar Biasa! 🏆</h3>
+                    <div class="stars" id="quiz-stars-5">⭐⭐⭐</div>
+                    <div class="quiz-score-text">Skor Kamu: <span id="quiz-score-value-5">0</span> / 10</div>
+                    <p>Kamu telah membuktikan kemampuanmu di Kuis Level 2.</p>
+                    <div class="badges-container" id="quiz-badges-5">
+                        <!-- Badges di-generate lewat JS -->
+                    </div>
+                    <button class="btn-restart" onclick="restartQuiz(5)">Ulangi Kuis 🔄</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- SCRIPT LOGIKA HALAMAN & TEMA & KUIS -->
+    <script>
+        // === FUNGSI PINDAH HALAMAN (VIRTUAL PAGES) ===
+        function switchPage(pageId) {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+
+            const activePage = document.getElementById(pageId);
+            if(activePage) activePage.classList.add('active');
+
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            const activeNav = document.getElementById('nav-' + pageId);
+            if(activeNav) activeNav.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // === FUNGSI DARK/LIGHT MODE ===
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            htmlElement.setAttribute('data-theme', currentTheme === 'light' ? 'dark' : 'light');
+        });
+
+        // ================= LOGIKA KUIS (BARU) =================
+
+        // Data Kuis Kelas 4 (10 Soal)
+        const dataKuis4 = [
+            { q: "Gerak dasar tari adalah…", emoji: "💃", color: "linear-gradient(45deg, #ff9a9e, #fecfef)", options: ["A. Gerakan olahraga", "B. Gerakan tubuh dalam tarian", "C. Gerakan bebas tanpa aturan", "D. Gerakan sehari-hari"], ans: 1 },
+            { q: "Gerakan yang dilakukan hanya untuk keindahan disebut…", emoji: "✨", color: "linear-gradient(45deg, #a1c4fd, #c2e9fb)", options: ["A. Gerak maknawi", "B. Gerak cepat", "C. Gerak murni", "D. Gerak kuat"], ans: 2 },
+            { q: "Gerakan menanam padi termasuk jenis gerak…", emoji: "🌾", color: "linear-gradient(45deg, #84fab0, #8fd3f4)", options: ["A. Gerak murni", "B. Gerak maknawi", "C. Gerak cepat", "D. Gerak bebas"], ans: 1 },
+            { q: "Unsur tari yang berhubungan dengan tempat penari bergerak adalah…", emoji: "🏛️", color: "linear-gradient(45deg, #fccb90, #d57eeb)", options: ["A. Waktu", "B. Tenaga", "C. Ruang", "D. Irama"], ans: 2 },
+            { q: "Kesesuaian antara gerakan dengan alunan musik disebut…", emoji: "🎵", color: "linear-gradient(45deg, #e0c3fc, #8ec5fc)", options: ["A. Wiraga", "B. Wirasa", "C. Wirama", "D. Properti"], ans: 2 },
+            { q: "Kuis Klasifikasi: Memutar tangan dengan halus dan indah termasuk…", emoji: "🤲", color: "linear-gradient(45deg, #f6d365, #fda085)", options: ["A. Gerak Murni", "B. Gerak Maknawi"], ans: 0 },
+            { q: "Kuis Klasifikasi: Gerakan menyapa penonton dengan sopan termasuk…", emoji: "👋", color: "linear-gradient(45deg, #ffecd2, #fcb69f)", options: ["A. Gerak Murni", "B. Gerak Maknawi"], ans: 1 },
+            { q: "Secara umum, seni tari digunakan manusia untuk…", emoji: "🎭", color: "linear-gradient(45deg, #cfd9df, #e2ebf0)", options: ["A. Bermain saja", "B. Menyampaikan pesan & keindahan", "C. Tidur santai", "D. Belajar matematika"], ans: 1 },
+            { q: "Benda seperti kipas atau payung yang digunakan saat menari disebut…", emoji: "🪭", color: "linear-gradient(45deg, #ff9a9e, #fecfef)", options: ["A. Musik", "B. Properti", "C. Busana", "D. Irama"], ans: 1 },
+            { q: "Tari tunggal adalah tarian yang dibawakan oleh…", emoji: "👤", color: "linear-gradient(45deg, #a18cd1, #fbc2eb)", options: ["A. Banyak orang", "B. Dua orang", "C. Satu orang", "D. Satu kelompok"], ans: 2 }
+        ];
+
+        // Data Kuis Kelas 5 (10 Soal)
+        const dataKuis5 = [
+            { q: "Gerak tari dapat berfungsi sebagai alat komunikasi karena…", emoji: "💬", color: "linear-gradient(45deg, #84fab0, #8fd3f4)", options: ["A. Menggunakan suara yang lantang", "B. Menggunakan tulisan di panggung", "C. Menggunakan gerak tubuh untuk sebar pesan", "D. Hanya menggunakan musik saja"], ans: 2 },
+            { q: "Gerak murni tidak memiliki arti khusus, fungsinya adalah untuk…", emoji: "🌸", color: "linear-gradient(45deg, #fbc2eb, #a6c1ee)", options: ["A. Menyampaikan cerita pahlawan", "B. Memperindah gerakan tarian", "C. Menjelaskan budaya suatu daerah", "D. Menunjukkan kemarahan"], ans: 1 },
+            { q: "Gerak maknawi (bermakna) biasanya diciptakan berasal dari…", emoji: "🚶", color: "linear-gradient(45deg, #ffecd2, #fcb69f)", options: ["A. Khayalan penari saja", "B. Gerakan pemanasan olahraga", "C. Kegiatan kehidupan sehari-hari", "D. Nada dasar musik"], ans: 2 },
+            { q: "Unsur WAKTU dalam sebuah tarian meliputi hal-hal berikut, kecuali…", emoji: "⏳", color: "linear-gradient(45deg, #cfd9df, #e2ebf0)", options: ["A. Tempo gerakan", "B. Ritme irama", "C. Durasi gerakan", "D. Tata Rias Wajah"], ans: 3 },
+            { q: "[Roleplay] Penari bergerak sangat tegas, menghentak, dan kuat. Unsur yang paling ditonjolkan adalah…", emoji: "💪", color: "linear-gradient(45deg, #ff9a9e, #fecfef)", options: ["A. Ruang", "B. Tenaga", "C. Waktu", "D. Irama"], ans: 1 },
+            { q: "[Roleplay] Seorang penari bergerak bagus, tetapi gerakannya sering telat dari ketukan musik. Unsur yang kurang adalah…", emoji: "🎼", color: "linear-gradient(45deg, #f6d365, #fda085)", options: ["A. Wiraga", "B. Wirama", "C. Wirasa", "D. Properti"], ans: 1 },
+            { q: "[Roleplay] Penari sudah sesuai musik, namun wajahnya datar tanpa senyum walau tariannya gembira. Unsur yang kurang adalah…", emoji: "😐", color: "linear-gradient(45deg, #a1c4fd, #c2e9fb)", options: ["A. Wiraga", "B. Wirama", "C. Wirasa", "D. Ruang"], ans: 2 },
+            { q: "[Roleplay] Tubuh penari sering tidak seimbang dan bentuk gerakannya kurang jelas. Unsur yang perlu diperbaiki adalah…", emoji: "🤸", color: "linear-gradient(45deg, #e0c3fc, #8ec5fc)", options: ["A. Wiraga", "B. Wirama", "C. Wirasa", "D. Iringan"], ans: 0 },
+            { q: "Tari Sanghyang digunakan dalam ritual adat yang bersifat sakral. Tari ini tergolong jenis…", emoji: "🔥", color: "linear-gradient(45deg, #fccb90, #d57eeb)", options: ["A. Tari Hiburan", "B. Tari Modern", "C. Tari Upacara", "D. Tari Kelompok Bebas"], ans: 2 },
+            { q: "[Flashcard] Coba tebak! Benda 'Selendang' yang melingkar di leher penari termasuk dalam unsur…", emoji: "🧣", color: "linear-gradient(45deg, #84fab0, #8fd3f4)", options: ["A. Properti Tari", "B. Tata Rias", "C. Tata Iringan", "D. Wirasa"], ans: 0 }
+        ];
+
+        // State Kuis
+        let stateKuis = {
+            4: { index: 0, score: 0, data: dataKuis4 },
+            5: { index: 0, score: 0, data: dataKuis5 }
+        };
+
+        // Fungsi Render Kuis
+        function renderQuiz(level) {
+            const state = stateKuis[level];
+            const data = state.data[state.index];
+            
+            // Update Progress
+            const progressPercent = ((state.index) / state.data.length) * 100;
+            document.getElementById(`quiz-progress-bar-${level}`).style.width = progressPercent + '%';
+            document.getElementById(`quiz-progress-text-${level}`).innerText = `Soal ${state.index + 1} dari ${state.data.length}`;
+
+            // Render Gambar Placeholder & Pertanyaan
+            const imgBox = document.getElementById(`quiz-image-${level}`);
+            imgBox.style.background = data.color;
+            imgBox.innerHTML = `<span>${data.emoji}</span>`;
+            document.getElementById(`quiz-question-${level}`).innerText = data.q;
+
+            // Render Pilihan Jawaban
+            const optionsBox = document.getElementById(`quiz-options-${level}`);
+            optionsBox.innerHTML = "";
+            data.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "quiz-btn";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(level, idx, btn);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        // Fungsi Cek Jawaban
+        function checkAnswer(level, selectedIdx, btnElement) {
+            const state = stateKuis[level];
+            const correctIdx = state.data[state.index].ans;
+            const allBtns = document.getElementById(`quiz-options-${level}`).querySelectorAll('.quiz-btn');
+            
+            // Matikan semua tombol
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIdx === correctIdx) {
+                btnElement.classList.add('correct');
+                state.score++;
+            } else {
+                btnElement.classList.add('wrong');
+                allBtns[correctIdx].classList.add('correct'); // Tunjukkan jawaban benar
+            }
+
+            // Lanjut soal atau selesai
+            setTimeout(() => {
+                state.index++;
+                if (state.index < state.data.length) {
+                    renderQuiz(level);
+                } else {
+                    finishQuiz(level);
+                }
+            }, 1200);
+        }
+
+        // Fungsi Selesai Kuis
+        function finishQuiz(level) {
+            const state = stateKuis[level];
+            
+            // Sembunyikan konten, Tampilkan Hasil
+            document.getElementById(`quiz-content-${level}`).style.display = 'none';
+            document.getElementById(`quiz-progress-bar-${level}`).style.width = '100%';
+            document.getElementById(`quiz-progress-text-${level}`).innerText = "Kuis Selesai!";
+            document.getElementById(`quiz-result-${level}`).style.display = 'block';
+
+            // Set Skor
+            document.getElementById(`quiz-score-value-${level}`).innerText = state.score;
+
+            // Logika Bintang
+            let stars = "⭐";
+            if(state.score >= 4) stars = "⭐⭐";
+            if(state.score >= 7) stars = "⭐⭐⭐⭐";
+            if(state.score === 10) stars = "⭐⭐⭐⭐⭐";
+            document.getElementById(`quiz-stars-${level}`).innerText = stars;
+
+            // Logika Badges (Gamifikasi)
+            const badgesBox = document.getElementById(`quiz-badges-${level}`);
+            badgesBox.innerHTML = "";
+            
+            if(state.score >= 5) {
+                badgesBox.innerHTML += `<div class="badge">🎖️ Penari Cerdas</div>`;
+            }
+            if(state.score >= 8) {
+                badgesBox.innerHTML += `<div class="badge">🔥 Ahli Gerak</div>`;
+                badgesBox.innerHTML += `<div class="badge">🎭 Ahli Ekspresi</div>`;
+            }
+            if(state.score === 10) {
+                badgesBox.innerHTML += `<div class="badge">👑 Master Tari (Sempurna!)</div>`;
+            }
+            if(state.score < 5) {
+                badgesBox.innerHTML += `<div class="badge" style="background:gray;">📚 Semangat Belajar Lagi</div>`;
+            }
+        }
+
+        // Fungsi Ulangi Kuis
+        function restartQuiz(level) {
+            stateKuis[level].index = 0;
+            stateKuis[level].score = 0;
+            document.getElementById(`quiz-result-${level}`).style.display = 'none';
+            document.getElementById(`quiz-content-${level}`).style.display = 'block';
+            renderQuiz(level);
+        }
+
+        // Inisialisasi awal kuis saat web dibuka
+        renderQuiz(4);
+        renderQuiz(5);
+    </script>
+</body>
+</html>
